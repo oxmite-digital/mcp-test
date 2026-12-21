@@ -1,0 +1,12 @@
+{
+  "name": "mcp-test",
+  "version": "1.0.0",
+  "description": "greet(name) helper with tests",
+  "main": "greet.js",
+  "scripts": {
+    "test": "node --test",
+    "build": "node --check greet.js",
+    "lint": "node --check greet.js && node --check greet.test.js"
+  },
+  "license": "MIT"
+}
