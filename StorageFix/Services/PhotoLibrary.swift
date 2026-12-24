@@ -12,7 +12,6 @@ final class PhotoLibrary: NSObject, PHPhotoLibraryChangeObserver {
     private(set) var isLoading = false
     private(set) var isMeasuring = false
     private var sizes: [String: Int64] = [:]
-    private var measureTask: Task<Void, Never>?
     private var observing = false
 
     /// Raw value of PHAssetMediaSubtype.videoScreenRecording, so older SDKs still build.
@@ -40,7 +39,6 @@ final class PhotoLibrary: NSObject, PHPhotoLibraryChangeObserver {
         for index in fetched.indices { fetched[index].byteSize = sizes[fetched[index].id] }
         items = fetched
         isLoading = false
-        measureVideos()
     }
 
     nonisolated func photoLibraryDidChange(_ changeInstance: PHChange) {
@@ -69,29 +67,16 @@ final class PhotoLibrary: NSObject, PHPhotoLibraryChangeObserver {
         return result
     }
 
-    /// Lazy, cancellable size check of local videos.
-    private func measureVideos() {
-        measureTask?.cancel()
-        let pending = items.filter { $0.isVideo && sizes[$0.id] == nil }.map(\.id)
-        isMeasuring = !pending.isEmpty
-        measureTask = Task {
-            await measure(pending)
-            if !Task.isCancelled { isMeasuring = false }
-        }
-    }
-
+    /// Lazy size check. It runs inside a view task, so leaving the screen cancels it.
     func measure(_ ids: [String]) async {
+        isMeasuring = true
+        defer { isMeasuring = false }
         for id in ids {
             if Task.isCancelled { return }
             guard sizes[id] == nil, let asset = Self.asset(id), let size = await Self.byteSize(asset) else { continue }
             sizes[id] = size
             if let index = items.firstIndex(where: { $0.id == id }) { items[index].byteSize = size }
         }
-    }
-
-    func stopMeasuring() {
-        measureTask?.cancel()
-        isMeasuring = false
     }
 
     nonisolated static func asset(_ id: String) -> PHAsset? {
@@ -122,16 +107,18 @@ final class PhotoLibrary: NSObject, PHPhotoLibraryChangeObserver {
     }
 
     enum DeleteOutcome {
-        case finished(stillPresent: Set<String>)
+        case finished(deleted: Set<String>)
         case cancelled
         case failed(String)
     }
 
     /// iOS shows its own confirmation. The outcome is reconciled against the library.
     func delete(_ ids: Set<String>) async -> DeleteOutcome {
-        stopMeasuring()
         let assets = PHAsset.fetchAssets(withLocalIdentifiers: Array(ids), options: nil)
         guard assets.count > 0 else { return .failed("Those items are no longer available.") }
+        // Items already gone before this request are not counted as deleted by it.
+        var present = Set<String>()
+        assets.enumerateObjects { asset, _, _ in present.insert(asset.localIdentifier) }
         do {
             try await PHPhotoLibrary.shared().performChanges {
                 PHAssetChangeRequest.deleteAssets(assets)
@@ -146,7 +133,7 @@ final class PhotoLibrary: NSObject, PHPhotoLibraryChangeObserver {
             remaining.insert(asset.localIdentifier)
         }
         await reload()
-        return .finished(stillPresent: remaining)
+        return .finished(deleted: present.subtracting(remaining))
     }
 
     func manageLimitedSelection() {

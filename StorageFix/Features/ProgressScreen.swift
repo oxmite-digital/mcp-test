@@ -53,7 +53,7 @@ struct ProgressScreen: View {
                     Text("Completed").font(.headline)
                     ForEach(actions.prefix(20)) { action in
                         Text("\(action.title) · \(action.state.title)")
-                        Text(verification(action.beforeBytes, action.afterBytes)).font(.caption).foregroundStyle(Theme.muted)
+                        Text(action.beforeBytes == nil ? "Reported by you" : verification(action.beforeBytes, action.afterBytes)).font(.caption).foregroundStyle(Theme.muted)
                     }
                 }
             }

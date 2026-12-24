@@ -58,12 +58,11 @@ struct QuickCleanView: View {
                 Card(tint: color(category).opacity(0.12)) {
                     Label(category.title, systemImage: symbol(category)).font(.title2.bold())
                         .foregroundStyle(color(category))
-                    Text("\(count) items")
+                    Text(category == .largeVideos ? "\(count) found · open to check sizes" : "\(count) items")
                 }
             }
             .buttonStyle(.plain)
         }
-        if library.isMeasuring { ProgressView("Checking video sizes…") }
         if !library.isLoading && library.items.isEmpty {
             Text("No screenshots or videos found.").foregroundStyle(Theme.muted)
         }
@@ -109,6 +108,7 @@ private struct ReviewItemsView: View {
                 }
                 .pickerStyle(.segmented)
             }
+            if library.isMeasuring { ProgressView("Checking video sizes…") }
             if category == .largeVideos {
                 Picker("Minimum size", selection: $filter.largeVideoBytes) {
                     Text("50 MB+").tag(Int64(50_000_000))
@@ -145,6 +145,13 @@ private struct ReviewItemsView: View {
             .disabled(selection.ids.isEmpty)
         }
         .navigationTitle(category.title)
+        // Sizes are read only while a video category is on screen.
+        .task(id: library.items.count) {
+            guard category != .screenshots else { return }
+            await library.measure(library.items.filter {
+                $0.isVideo && $0.isScreenRecording == (category == .screenRecordings)
+            }.map(\.id))
+        }
         .onChange(of: library.items) { selection.reconcile(with: self.items) }
         .onChange(of: filter) { selection.reconcile(with: self.items) }
         .sheet(item: $previewed) { PreviewView(item: $0) }
@@ -351,8 +358,8 @@ private struct DeleteReviewView: View {
             message = "Cancelled. Nothing was deleted."
         case .failed(let reason):
             message = "Nothing was confirmed deleted. \(reason)"
-        case .finished(let stillPresent):
-            let finished = CleanupResult.reconcile(approved: approved, stillPresent: stillPresent, succeeded: true,
+        case .finished(let deleted):
+            let finished = CleanupResult.reconcile(approved: approved, stillPresent: approved.subtracting(deleted), succeeded: true,
                                                    before: before, after: model.refreshCapacity(context), date: .now)
             context.insert(CleanupRecord(finished))
             if finished.deletedCount > 0, let record = plans.first, var plan = record.plan {

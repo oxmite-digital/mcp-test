@@ -89,6 +89,7 @@ struct WhatsAppView: View {
 }
 
 struct BackupView: View {
+    @Environment(\.modelContext) private var context
     @State private var sawTimestamp = YesNoUnsure.unsure
     @State private var answered = false
     @State private var error = ""
@@ -125,6 +126,12 @@ struct BackupView: View {
                 }
                 .pickerStyle(.segmented)
                 if answered {
+                    Button("Save to history") {
+                        let title = "iCloud: \(CompletionReport.backup(userSawTimestamp: sawTimestamp).title)"
+                        context.insert(ActionRecord(title: title, state: .userMarkedDone, beforeBytes: nil))
+                        answered = false
+                    }
+                    .frame(minHeight: 44)
                     Label(CompletionReport.backup(userSawTimestamp: sawTimestamp).title,
                           systemImage: sawTimestamp == .yes ? "checkmark.seal.fill" : "clock")
                         .font(.title3.bold())

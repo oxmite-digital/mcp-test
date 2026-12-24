@@ -66,7 +66,7 @@ struct RecheckView: View {
     private func measure() {
         after = model.refreshCapacity(context)
         measured = true
-        if let after, let latest = actions.first(where: { $0.afterBytes == nil }) {
+        if let after, let latest = actions.first(where: { $0.beforeBytes != nil && $0.afterBytes == nil }) {
             latest.afterBytes = after.availableBytes
         }
     }
