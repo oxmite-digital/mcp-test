@@ -37,6 +37,7 @@ jobs:
           xcodebuild test -project StorageFix.xcodeproj -scheme StorageFix -only-testing:StorageFixUITests/ScreenTourTests \
             -destination "platform=iOS Simulator,id=$DEVICE" -resultBundlePath Large.xcresult CODE_SIGNING_ALLOWED=NO \
             | tee large.log | grep -E "error:|Test Case|Test Suite|BUILD|TEST" || { grep -E "error|failed" large.log | head -50; exit 1; }
+      - name: Export screenshots
         if: always()
         run: |
           xcrun xcresulttool export attachments --path Tests.xcresult --output-path screenshots/small || true
