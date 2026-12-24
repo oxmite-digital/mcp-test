@@ -1,0 +1,134 @@
+{
+ "version": 1,
+ "articles": [
+  {
+   "id": "full",
+   "category": "iPhone storage",
+   "question": "My iPhone is full",
+   "answer": "Open Settings > General > iPhone Storage to see what is large. Offload unused apps and remove downloads first.",
+   "guideID": "general-low-space"
+  },
+  {
+   "id": "sysdata",
+   "category": "iPhone storage",
+   "question": "System Data is huge",
+   "answer": "System Data is managed by iOS and changes over time. Restart, update and check again before anything disruptive.",
+   "guideID": "system-data"
+  },
+  {
+   "id": "nochange",
+   "category": "iPhone storage",
+   "question": "Storage didn’t change after deleting",
+   "answer": "Recently Deleted keeps items for up to 30 days, iOS updates its figures with a delay, and other activity uses space."
+  },
+  {
+   "id": "recent",
+   "category": "iPhone storage",
+   "question": "What is Recently Deleted?",
+   "answer": "Photos keeps deleted items there, normally for up to 30 days, with exceptions. Delete permanently only after saving what matters."
+  },
+  {
+   "id": "vs",
+   "category": "iPhone storage",
+   "question": "Device storage or iCloud storage?",
+   "answer": "Device storage is the space inside your iPhone. iCloud storage is your online quota. Freeing one doesn’t always free the other."
+  },
+  {
+   "id": "wa-large",
+   "category": "WhatsApp",
+   "question": "WhatsApp is too large",
+   "answer": "Review media in WhatsApp’s Manage storage.",
+   "guideID": "whatsapp-free-up"
+  },
+  {
+   "id": "wa-down",
+   "category": "WhatsApp",
+   "question": "Media keeps downloading",
+   "answer": "Change automatic media download settings. This affects future media only.",
+   "guideID": "whatsapp-prevent"
+  },
+  {
+   "id": "wa-backup",
+   "category": "WhatsApp",
+   "question": "My WhatsApp backup is too large",
+   "answer": "Check size in Chat Backup and consider leaving out videos.",
+   "guideID": "whatsapp-backup"
+  },
+  {
+   "id": "wa-missing",
+   "category": "WhatsApp",
+   "question": "My WhatsApp chats are missing",
+   "answer": "Don’t delete or back up anything yet. Follow official restore help.",
+   "guideID": "whatsapp-missing"
+  },
+  {
+   "id": "ic-full",
+   "category": "iCloud",
+   "question": "iCloud is full",
+   "answer": "Review what uses your quota before removing anything.",
+   "guideID": "icloud-full"
+  },
+  {
+   "id": "ic-failed",
+   "category": "iCloud",
+   "question": "My backup failed",
+   "answer": "Check the error, Wi‑Fi, power and free iCloud space.",
+   "guideID": "backup-failed"
+  },
+  {
+   "id": "ic-last",
+   "category": "iCloud",
+   "question": "Check my last successful backup",
+   "answer": "Settings > your name > iCloud > iCloud Backup shows the time.",
+   "guideID": "backup-now"
+  },
+  {
+   "id": "ic-sync",
+   "category": "iCloud",
+   "question": "Photos are syncing",
+   "answer": "Syncing can take time on Wi‑Fi and power. It is not an archive.",
+   "guideID": "icloud-photos"
+  },
+  {
+   "id": "ic-delete",
+   "category": "iCloud",
+   "question": "What happens if I delete a backup?",
+   "answer": "That backup is gone, and iCloud Backup turns off for that device. Never delete your only copy.",
+   "guideID": "icloud-full"
+  },
+  {
+   "id": "appdata",
+   "category": "Apps",
+   "question": "An app has large data",
+   "answer": "Use the app’s own storage settings, or offload it from iPhone Storage.",
+   "guideID": "installed-apps"
+  },
+  {
+   "id": "downloads",
+   "category": "Apps",
+   "question": "Downloaded media takes space",
+   "answer": "Remove downloads inside each streaming or podcast app.",
+   "guideID": "streaming"
+  },
+  {
+   "id": "offload",
+   "category": "Apps",
+   "question": "Offloading or deleting?",
+   "answer": "Offloading keeps documents and data. Deleting can remove them.",
+   "guideID": "installed-apps"
+  },
+  {
+   "id": "safari",
+   "category": "Apps",
+   "question": "Safari storage",
+   "answer": "Clearing website data removes history and sign-ins.",
+   "guideID": "safari"
+  },
+  {
+   "id": "support",
+   "category": "Support",
+   "question": "When should I contact Apple or the app’s support?",
+   "answer": "If warnings stay after safe steps, data is missing, or a backup keeps failing."
+  }
+ ]
+}
