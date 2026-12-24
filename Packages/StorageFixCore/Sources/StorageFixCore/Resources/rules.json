@@ -1,0 +1,191 @@
+{
+ "version": 1,
+ "rules": [
+  {
+   "id": "backup-failed",
+   "title": "Investigate the failed backup",
+   "reason": "A failed backup leaves recent data unprotected.",
+   "effort": "About 5 minutes",
+   "safety": "Keep your existing backup.",
+   "guideID": "backup-failed",
+   "urgency": 5,
+   "relevance": 5,
+   "risk": 1,
+   "effortScore": 2,
+   "triggers": [
+    {
+     "concerns": [
+      "backupFailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "icloud-full",
+   "title": "Check what fills iCloud",
+   "reason": "A full iCloud can stop backups and syncing.",
+   "effort": "About 5 minutes",
+   "safety": "Don’t delete your only backup.",
+   "guideID": "icloud-full",
+   "urgency": 4,
+   "relevance": 5,
+   "risk": 2,
+   "effortScore": 2,
+   "triggers": [
+    {
+     "concerns": [
+      "iCloudFull",
+      "backupFailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "whatsapp-media",
+   "title": "Review WhatsApp media",
+   "reason": "WhatsApp media can use a lot of iPhone space.",
+   "effort": "About 10 minutes",
+   "safety": "Back up important chats first.",
+   "guideID": "whatsapp-free-up",
+   "urgency": 4,
+   "relevance": 5,
+   "risk": 2,
+   "effortScore": 3,
+   "triggers": [
+    {
+     "concerns": [
+      "whatsApp"
+     ]
+    },
+    {
+     "figureLabel": "WhatsApp",
+     "minBytes": 1000000000
+    }
+   ]
+  },
+  {
+   "id": "system-data",
+   "title": "Understand System Data",
+   "reason": "System Data changes on its own; safe checks come first.",
+   "effort": "About 5 minutes",
+   "safety": "The app can’t and won’t remove system files.",
+   "guideID": "system-data",
+   "urgency": 3,
+   "relevance": 5,
+   "risk": 1,
+   "effortScore": 2,
+   "triggers": [
+    {
+     "concerns": [
+      "systemData"
+     ]
+    },
+    {
+     "figureLabel": "System Data",
+     "minBytes": 15000000000,
+     "figureScope": "device"
+    }
+   ]
+  },
+  {
+   "id": "installed-apps",
+   "title": "Review large apps",
+   "reason": "iPhone Storage shows which apps use the most space.",
+   "effort": "About 5 minutes",
+   "safety": "Offloading keeps data; deleting can remove it.",
+   "guideID": "installed-apps",
+   "urgency": 4,
+   "relevance": 3,
+   "risk": 2,
+   "effortScore": 2,
+   "triggers": [
+    {
+     "concerns": [
+      "deviceFull"
+     ]
+    },
+    {
+     "lowSpace": true
+    },
+    {
+     "figureLabel": "Apps",
+     "minBytes": 10000000000,
+     "figureScope": "device"
+    }
+   ]
+  },
+  {
+   "id": "quick-clean",
+   "title": "Review screenshots and videos",
+   "reason": "Optional: you choose what, if anything, to remove.",
+   "effort": "About 5 minutes",
+   "safety": "Nothing is selected or deleted without you.",
+   "guideID": null,
+   "urgency": 3,
+   "relevance": 3,
+   "risk": 2,
+   "effortScore": 2,
+   "triggers": [
+    {
+     "concerns": [
+      "deviceFull"
+     ]
+    },
+    {
+     "lowSpace": true
+    },
+    {
+     "figureLabel": "Photos",
+     "minBytes": 5000000000,
+     "figureScope": "device"
+    },
+    {
+     "figureLabel": "Videos",
+     "minBytes": 5000000000,
+     "figureScope": "device"
+    }
+   ]
+  },
+  {
+   "id": "messages-files",
+   "title": "Check large attachments",
+   "reason": "Old attachments and downloads can add up.",
+   "effort": "About 5 minutes",
+   "safety": "Confirm you don’t need them before deleting.",
+   "guideID": "messages-files",
+   "urgency": 2,
+   "relevance": 3,
+   "risk": 2,
+   "effortScore": 2,
+   "triggers": [
+    {
+     "concerns": [
+      "deviceFull"
+     ]
+    },
+    {
+     "figureLabel": "Messages",
+     "minBytes": 3000000000,
+     "figureScope": "device"
+    }
+   ]
+  },
+  {
+   "id": "general",
+   "title": "Run the low-space checklist",
+   "reason": "A safe starting point when the cause isn’t known.",
+   "effort": "About 5 minutes",
+   "safety": "Delete only what you recognise.",
+   "guideID": "general-low-space",
+   "urgency": 1,
+   "relevance": 1,
+   "risk": 0,
+   "effortScore": 1,
+   "triggers": [
+    {
+     "always": true
+    }
+   ]
+  }
+ ]
+}

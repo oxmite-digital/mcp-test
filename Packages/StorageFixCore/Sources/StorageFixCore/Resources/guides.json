@@ -1,0 +1,722 @@
+{
+ "version": 1,
+ "guides": [
+  {
+   "id": "system-data",
+   "title": "System Data",
+   "summary": "Safe checks for storage used by iOS.",
+   "topic": "system",
+   "appVersions": "iOS 17 and later",
+   "fallback": "Use the search field at the top of Settings, or ask the app’s or Apple’s support.",
+   "sourceURL": "https://support.apple.com/en-us/108429",
+   "reviewed": "2026-12-24",
+   "steps": [
+    {
+     "title": "Restart your iPhone",
+     "instruction": "Restart, then wait a few minutes.",
+     "symbol": "arrow.clockwise.circle.fill",
+     "path": [
+      "Power off",
+      "Power on"
+     ]
+    },
+    {
+     "title": "Check again",
+     "instruction": "Open iPhone Storage and let the list finish loading.",
+     "symbol": "internaldrive.fill",
+     "path": [
+      "Settings",
+      "General",
+      "iPhone Storage"
+     ]
+    },
+    {
+     "title": "Check for updates",
+     "instruction": "Install a pending iOS update if there is one.",
+     "symbol": "gearshape.arrow.triangle.2.circlepath",
+     "path": [
+      "Settings",
+      "General",
+      "Software Update"
+     ]
+    },
+    {
+     "title": "Review downloads",
+     "instruction": "Remove downloaded content you can get again.",
+     "symbol": "arrow.down.circle.fill",
+     "path": [
+      "Settings",
+      "General",
+      "iPhone Storage"
+     ]
+    },
+    {
+     "title": "Review Safari data",
+     "instruction": "Only if it is large, clear website data. On iOS 17, open Settings > Safari.",
+     "symbol": "safari.fill",
+     "path": [
+      "Settings",
+      "Apps",
+      "Safari"
+     ]
+    },
+    {
+     "title": "Still a problem?",
+     "instruction": "Offload an unused app, or contact Apple Support if the warning stays.",
+     "symbol": "person.fill.questionmark",
+     "path": [
+      "Apple Support"
+     ]
+    }
+   ],
+   "warning": "Clearing browser data removes history and signs you out of websites."
+  },
+  {
+   "id": "general-low-space",
+   "title": "Low-space checklist",
+   "summary": "A safe order to make room.",
+   "topic": "apps",
+   "appVersions": "iOS 17 and later",
+   "fallback": "Use the search field at the top of Settings, or ask the app’s or Apple’s support.",
+   "sourceURL": "https://support.apple.com/en-us/108429",
+   "reviewed": "2026-12-24",
+   "steps": [
+    {
+     "title": "See what is large",
+     "instruction": "Open iPhone Storage and wait for the list.",
+     "symbol": "chart.bar.fill",
+     "path": [
+      "Settings",
+      "General",
+      "iPhone Storage"
+     ]
+    },
+    {
+     "title": "Offload unused apps",
+     "instruction": "Offloading removes the app but keeps its documents and data.",
+     "symbol": "icloud.and.arrow.down.fill",
+     "path": [
+      "Settings",
+      "General",
+      "iPhone Storage"
+     ]
+    },
+    {
+     "title": "Remove old downloads",
+     "instruction": "Delete downloaded shows or music you can get again.",
+     "symbol": "play.rectangle.fill",
+     "path": [
+      "The app",
+      "Downloads"
+     ]
+    },
+    {
+     "title": "Check Recently Deleted",
+     "instruction": "Empty it in Photos only after saving anything important.",
+     "symbol": "trash.fill",
+     "path": [
+      "Photos",
+      "Recently Deleted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "streaming",
+   "title": "Streaming and podcasts",
+   "summary": "Remove downloads you can get again.",
+   "topic": "apps",
+   "appVersions": "iOS 17 and later",
+   "fallback": "Use the search field at the top of Settings, or ask the app’s or Apple’s support.",
+   "sourceURL": "https://support.apple.com/en-us/108429",
+   "reviewed": "2026-12-24",
+   "steps": [
+    {
+     "title": "Open the app",
+     "instruction": "Go to Downloads in Netflix, YouTube, Spotify or Podcasts.",
+     "symbol": "play.rectangle.fill",
+     "path": [
+      "The app",
+      "Downloads"
+     ]
+    },
+    {
+     "title": "Remove downloads",
+     "instruction": "Delete episodes and playlists you no longer need offline.",
+     "symbol": "minus.circle.fill",
+     "path": [
+      "Downloads",
+      "Edit"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "social",
+   "title": "Social apps",
+   "summary": "Use each app’s own storage settings.",
+   "topic": "apps",
+   "appVersions": "iOS 17 and later",
+   "fallback": "Use the search field at the top of Settings, or ask the app’s or Apple’s support.",
+   "sourceURL": "https://support.apple.com/en-us/108429",
+   "reviewed": "2026-12-24",
+   "steps": [
+    {
+     "title": "Open app settings",
+     "instruction": "In Instagram, Facebook, TikTok or Telegram, look for storage or data settings.",
+     "symbol": "person.2.fill",
+     "path": [
+      "The app",
+      "Settings"
+     ]
+    },
+    {
+     "title": "Use its cleanup option",
+     "instruction": "Choose only what the app itself offers. Storage Fix can’t reach other apps’ files.",
+     "symbol": "hand.tap.fill",
+     "path": [
+      "Settings",
+      "Storage"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "safari",
+   "title": "Safari",
+   "summary": "Review browsing data and downloads.",
+   "topic": "apps",
+   "appVersions": "iOS 17 and later",
+   "fallback": "Use the search field at the top of Settings, or ask the app’s or Apple’s support.",
+   "sourceURL": "https://support.apple.com/en-us/108429",
+   "reviewed": "2026-12-24",
+   "steps": [
+    {
+     "title": "Check downloads",
+     "instruction": "In Files, open Downloads and remove what you don’t need.",
+     "symbol": "arrow.down.circle.fill",
+     "path": [
+      "Files",
+      "Browse",
+      "Downloads"
+     ]
+    },
+    {
+     "title": "Review website data",
+     "instruction": "Clear it only if you accept signing in again. On iOS 17, open Settings > Safari.",
+     "symbol": "safari.fill",
+     "path": [
+      "Settings",
+      "Apps",
+      "Safari"
+     ]
+    }
+   ],
+   "warning": "Clearing Safari data removes browsing history and sign-ins."
+  },
+  {
+   "id": "installed-apps",
+   "title": "Large apps",
+   "summary": "Offload or delete, knowing the difference.",
+   "topic": "apps",
+   "appVersions": "iOS 17 and later",
+   "fallback": "Use the search field at the top of Settings, or ask the app’s or Apple’s support.",
+   "sourceURL": "https://support.apple.com/en-us/108429",
+   "reviewed": "2026-12-24",
+   "steps": [
+    {
+     "title": "Open iPhone Storage",
+     "instruction": "Wait until the app list finishes loading.",
+     "symbol": "internaldrive.fill",
+     "path": [
+      "Settings",
+      "General",
+      "iPhone Storage"
+     ]
+    },
+    {
+     "title": "Pick a large app",
+     "instruction": "Tap one you rarely use.",
+     "symbol": "square.grid.2x2.fill",
+     "path": [
+      "Settings",
+      "General",
+      "iPhone Storage"
+     ]
+    },
+    {
+     "title": "Offload or delete",
+     "instruction": "Offload keeps documents and data. Delete App can remove them.",
+     "symbol": "icloud.and.arrow.down.fill",
+     "path": [
+      "iPhone Storage",
+      "The app"
+     ]
+    }
+   ],
+   "warning": "Deleting an app can permanently remove its data."
+  },
+  {
+   "id": "messages-files",
+   "title": "Messages and files",
+   "summary": "Review large attachments.",
+   "topic": "apps",
+   "appVersions": "iOS 17 and later",
+   "fallback": "Use the search field at the top of Settings, or ask the app’s or Apple’s support.",
+   "sourceURL": "https://support.apple.com/en-us/108429",
+   "reviewed": "2026-12-24",
+   "steps": [
+    {
+     "title": "Find large attachments",
+     "instruction": "In iPhone Storage, open Messages and review large attachments.",
+     "symbol": "message.fill",
+     "path": [
+      "Settings",
+      "General",
+      "iPhone Storage",
+      "Messages"
+     ]
+    },
+    {
+     "title": "Check Files",
+     "instruction": "Review Downloads in the Files app.",
+     "symbol": "folder.fill",
+     "path": [
+      "Files",
+      "Browse",
+      "Downloads"
+     ]
+    }
+   ],
+   "warning": "Check you have copies before deleting."
+  },
+  {
+   "id": "whatsapp-free-up",
+   "title": "Free up WhatsApp space",
+   "summary": "Review media inside WhatsApp.",
+   "topic": "whatsapp",
+   "appVersions": "Current WhatsApp for iOS; menu names vary by version",
+   "fallback": "Open a chat, tap its name, then look for Manage storage.",
+   "sourceURL": "https://faq.whatsapp.com/",
+   "reviewed": "2026-12-24",
+   "steps": [
+    {
+     "title": "Open Manage storage",
+     "instruction": "Go there from WhatsApp’s settings.",
+     "symbol": "message.circle.fill",
+     "path": [
+      "WhatsApp",
+      "Settings",
+      "Storage and data",
+      "Manage storage"
+     ]
+    },
+    {
+     "title": "Review large files",
+     "instruction": "Preview the largest and frequently forwarded items.",
+     "symbol": "doc.fill",
+     "path": [
+      "Manage storage",
+      "Larger than 5 MB"
+     ]
+    },
+    {
+     "title": "Select what to remove",
+     "instruction": "Choose items yourself. Avoid deleting whole chats.",
+     "symbol": "checkmark.circle.fill",
+     "path": [
+      "Manage storage",
+      "A chat",
+      "Select"
+     ]
+    },
+    {
+     "title": "Check again",
+     "instruction": "Return here and recheck your iPhone storage.",
+     "symbol": "arrow.clockwise.circle.fill",
+     "path": [
+      "Storage Fix",
+      "Recheck"
+     ]
+    }
+   ],
+   "warning": "Deleted media may not be recoverable. Keep important items."
+  },
+  {
+   "id": "whatsapp-prevent",
+   "title": "Stop WhatsApp growing",
+   "summary": "Future settings, not instant cleanup.",
+   "topic": "whatsapp",
+   "appVersions": "Current WhatsApp for iOS; menu names vary by version",
+   "fallback": "Open a chat, tap its name, then look for Manage storage.",
+   "sourceURL": "https://faq.whatsapp.com/",
+   "reviewed": "2026-12-24",
+   "steps": [
+    {
+     "title": "Limit auto-download",
+     "instruction": "Choose when photos and videos download.",
+     "symbol": "arrow.down.circle.fill",
+     "path": [
+      "WhatsApp",
+      "Settings",
+      "Storage and data"
+     ]
+    },
+    {
+     "title": "Review Save to Photos",
+     "instruction": "Turn it off if you don’t want copies in Photos.",
+     "symbol": "photo.fill",
+     "path": [
+      "WhatsApp",
+      "Settings",
+      "Chats"
+     ]
+    },
+    {
+     "title": "Review monthly",
+     "instruction": "Check large media now and then.",
+     "symbol": "calendar",
+     "path": [
+      "WhatsApp",
+      "Settings",
+      "Storage and data",
+      "Manage storage"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "whatsapp-backup",
+   "title": "Check WhatsApp backup",
+   "summary": "See date and size before changing anything.",
+   "topic": "whatsapp",
+   "appVersions": "Current WhatsApp for iOS; menu names vary by version",
+   "fallback": "Search WhatsApp’s Help Center for Chat backup.",
+   "sourceURL": "https://faq.whatsapp.com/",
+   "reviewed": "2026-12-24",
+   "steps": [
+    {
+     "title": "Open Chat Backup",
+     "instruction": "Check the last successful backup date and size.",
+     "symbol": "icloud.fill",
+     "path": [
+      "WhatsApp",
+      "Settings",
+      "Chats",
+      "Chat Backup"
+     ]
+    },
+    {
+     "title": "Back up if needed",
+     "instruction": "If chats are intact, start a backup and wait for it to finish.",
+     "symbol": "arrow.up.circle.fill",
+     "path": [
+      "Chat Backup",
+      "Back Up Now"
+     ]
+    },
+    {
+     "title": "Mind the storage",
+     "instruction": "Backups use cloud storage, separate from iPhone space. Including videos makes them larger.",
+     "symbol": "externaldrive.fill",
+     "path": [
+      "Chat Backup"
+     ]
+    }
+   ],
+   "warning": "Don’t start a new backup if chats are missing."
+  },
+  {
+   "id": "whatsapp-discrepancy",
+   "title": "Why numbers differ",
+   "summary": "WhatsApp and iOS count differently.",
+   "topic": "whatsapp",
+   "appVersions": "Current WhatsApp for iOS; menu names vary by version",
+   "fallback": "Open a chat, tap its name, then look for Manage storage.",
+   "sourceURL": "https://faq.whatsapp.com/",
+   "reviewed": "2026-12-24",
+   "steps": [
+    {
+     "title": "Read WhatsApp’s figure",
+     "instruction": "Note the total in Manage storage.",
+     "symbol": "message.circle.fill",
+     "path": [
+      "WhatsApp",
+      "Settings",
+      "Storage and data",
+      "Manage storage"
+     ]
+    },
+    {
+     "title": "Read the iOS figure",
+     "instruction": "iPhone Storage also counts the app and its data.",
+     "symbol": "internaldrive.fill",
+     "path": [
+      "Settings",
+      "General",
+      "iPhone Storage",
+      "WhatsApp"
+     ]
+    },
+    {
+     "title": "Don’t assume cache",
+     "instruction": "A difference alone doesn’t prove there is anything extra to clear.",
+     "symbol": "info.circle.fill",
+     "path": [
+      "Compare"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "whatsapp-missing",
+   "title": "Missing WhatsApp chats",
+   "summary": "Protect the backup you have.",
+   "topic": "whatsapp",
+   "appVersions": "Current WhatsApp for iOS; menu names vary by version",
+   "fallback": "Contact WhatsApp support from the Help Center.",
+   "sourceURL": "https://faq.whatsapp.com/",
+   "reviewed": "2026-12-24",
+   "steps": [
+    {
+     "title": "Stop cleaning",
+     "instruction": "Don’t delete anything and don’t start a new backup.",
+     "symbol": "hand.raised.fill",
+     "path": [
+      "Stop"
+     ]
+    },
+    {
+     "title": "Follow official restore help",
+     "instruction": "Read WhatsApp’s restore chat history instructions before reinstalling.",
+     "symbol": "questionmark.circle.fill",
+     "path": [
+      "WhatsApp Help Center",
+      "Restore chat history"
+     ]
+    }
+   ],
+   "warning": "A new backup can overwrite the one you need."
+  },
+  {
+   "id": "icloud-full",
+   "title": "iCloud is full",
+   "summary": "See what uses your iCloud quota.",
+   "topic": "icloud",
+   "appVersions": "iOS 17 and later",
+   "fallback": "Use the search field at the top of Settings, or ask the app’s or Apple’s support.",
+   "sourceURL": "https://support.apple.com/en-us/108922",
+   "reviewed": "2026-12-24",
+   "steps": [
+    {
+     "title": "Open iCloud storage",
+     "instruction": "Look at what uses the most space.",
+     "symbol": "icloud.fill",
+     "path": [
+      "Settings",
+      "Your name",
+      "iCloud",
+      "Storage"
+     ]
+    },
+    {
+     "title": "Review old content",
+     "instruction": "Remove only content and backups you truly don’t need.",
+     "symbol": "list.bullet.rectangle.fill",
+     "path": [
+      "Storage",
+      "An item"
+     ]
+    },
+    {
+     "title": "Consider your options",
+     "instruction": "Turn off syncing only after saving a copy, or upgrade your plan if needed.",
+     "symbol": "arrow.up.right.circle.fill",
+     "path": [
+      "Settings",
+      "Your name",
+      "iCloud"
+     ]
+    }
+   ],
+   "warning": "Never delete your current or only backup just to free space. Deleting a device backup also turns off iCloud Backup for that device."
+  },
+  {
+   "id": "backup-now",
+   "title": "Back up my iPhone",
+   "summary": "Turn on backup and confirm it succeeds.",
+   "topic": "icloud",
+   "appVersions": "iOS 17 and later",
+   "fallback": "Use the search field at the top of Settings, or ask the app’s or Apple’s support.",
+   "sourceURL": "https://support.apple.com/en-us/108366",
+   "reviewed": "2026-12-24",
+   "steps": [
+    {
+     "title": "Turn on iCloud Backup",
+     "instruction": "Check that Back Up This iPhone is on.",
+     "symbol": "checkmark.icloud.fill",
+     "path": [
+      "Settings",
+      "Your name",
+      "iCloud",
+      "iCloud Backup"
+     ]
+    },
+    {
+     "title": "Connect",
+     "instruction": "Use Wi‑Fi and connect to power.",
+     "symbol": "bolt.fill",
+     "path": [
+      "Wi‑Fi",
+      "Charger"
+     ]
+    },
+    {
+     "title": "Back Up Now",
+     "instruction": "Tap it and wait.",
+     "symbol": "arrow.up.circle.fill",
+     "path": [
+      "iCloud Backup",
+      "Back Up Now"
+     ]
+    },
+    {
+     "title": "Check the time",
+     "instruction": "Look for the last successful backup.",
+     "symbol": "clock.fill",
+     "path": [
+      "iCloud Backup",
+      "Last successful backup"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "backup-failed",
+   "title": "Fix a failed backup",
+   "summary": "Check network, quota and status.",
+   "topic": "icloud",
+   "appVersions": "iOS 17 and later",
+   "fallback": "Use the search field at the top of Settings, or ask the app’s or Apple’s support.",
+   "sourceURL": "https://support.apple.com/en-us/108366",
+   "reviewed": "2026-12-24",
+   "steps": [
+    {
+     "title": "Read the error",
+     "instruction": "Note the exact message.",
+     "symbol": "exclamationmark.bubble.fill",
+     "path": [
+      "Settings",
+      "Your name",
+      "iCloud",
+      "iCloud Backup"
+     ]
+    },
+    {
+     "title": "Check the connection",
+     "instruction": "Use a stable Wi‑Fi network and power.",
+     "symbol": "wifi",
+     "path": [
+      "Settings",
+      "Wi‑Fi"
+     ]
+    },
+    {
+     "title": "Check free iCloud space",
+     "instruction": "The backup needs enough room.",
+     "symbol": "icloud.fill",
+     "path": [
+      "Settings",
+      "Your name",
+      "iCloud",
+      "Storage"
+     ]
+    },
+    {
+     "title": "Try again",
+     "instruction": "Tap Back Up Now and check the last successful time. If it keeps failing, use Apple’s help.",
+     "symbol": "arrow.clockwise.circle.fill",
+     "path": [
+      "iCloud Backup",
+      "Back Up Now"
+     ]
+    }
+   ],
+   "warning": "Keep your existing backup while you troubleshoot."
+  },
+  {
+   "id": "backup-too-large",
+   "title": "Backup is too large",
+   "summary": "Review backup size and included apps.",
+   "topic": "icloud",
+   "appVersions": "iOS 17 and later",
+   "fallback": "Use the search field at the top of Settings, or ask the app’s or Apple’s support.",
+   "sourceURL": "https://support.apple.com/en-us/108366",
+   "reviewed": "2026-12-24",
+   "steps": [
+    {
+     "title": "Open this iPhone’s backup",
+     "instruction": "See its size and included apps.",
+     "symbol": "externaldrive.fill",
+     "path": [
+      "Settings",
+      "Your name",
+      "iCloud",
+      "Storage",
+      "Backups"
+     ]
+    },
+    {
+     "title": "Exclude carefully",
+     "instruction": "Turn an app off only if its data is dispensable or saved elsewhere.",
+     "symbol": "slider.horizontal.3",
+     "path": [
+      "Backups",
+      "This iPhone"
+     ]
+    }
+   ],
+   "warning": "Turning off backup for an app removes its previously backed-up information from iCloud."
+  },
+  {
+   "id": "icloud-photos",
+   "title": "iCloud Photos",
+   "summary": "Syncing is not an archive.",
+   "topic": "icloud",
+   "appVersions": "iOS 17 and later",
+   "fallback": "Use the search field at the top of Settings, or ask the app’s or Apple’s support.",
+   "sourceURL": "https://support.apple.com/en-us/108922",
+   "reviewed": "2026-12-24",
+   "steps": [
+    {
+     "title": "Understand syncing",
+     "instruction": "Deleting a synced photo can delete it on your other devices too.",
+     "symbol": "photo.on.rectangle.angled",
+     "path": [
+      "Photos"
+     ]
+    },
+    {
+     "title": "Keep your own copy",
+     "instruction": "Save anything important somewhere separate first.",
+     "symbol": "square.and.arrow.down.fill",
+     "path": [
+      "Computer or drive"
+     ]
+    },
+    {
+     "title": "Optimize iPhone Storage",
+     "instruction": "If iCloud Photos is on, this may save space over time.",
+     "symbol": "wand.and.stars",
+     "path": [
+      "Settings",
+      "Your name",
+      "iCloud",
+      "Photos"
+     ]
+    }
+   ],
+   "warning": "iCloud Photos is not an independent backup."
+  }
+ ]
+}
