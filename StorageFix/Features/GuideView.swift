@@ -48,12 +48,26 @@ struct GuideView: View {
             } else {
                 Button("Next") { move(1) }.buttonStyle(PrimaryButtonStyle())
             }
-            HStack {
-                Button("Back") { move(-1) }.disabled(index == 0).frame(minWidth: 60, minHeight: 44)
-                Spacer()
-                Button("I can’t find this setting") { showsHelp = true }.frame(minHeight: 44)
+            ViewThatFits(in: .horizontal) {
+                HStack {
+                    backButton
+                    Spacer()
+                    helpButton
+                }
+                VStack {
+                    helpButton
+                    backButton
+                }
             }
         }
+    }
+
+    private var backButton: some View {
+        Button("Back") { move(-1) }.disabled(index == 0).frame(minWidth: 60, minHeight: 44)
+    }
+
+    private var helpButton: some View {
+        Button("I can’t find this setting") { showsHelp = true }.frame(minHeight: 44)
     }
 
     private var completion: some View {

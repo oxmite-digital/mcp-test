@@ -12,26 +12,37 @@ final class ScreenTourTests: XCTestCase {
 
     private func tour(prefix: String, extra: [String]) {
         var app = XCUIApplication()
-        app.launchArguments = ["-onboardingDone", "NO"] + extra
+        app.launchArguments = ["-onboardingDone", "NO", "-stillMotion", "YES"] + extra
         app.launch()
         for (index, button) in ["Get started", "Continue", "Start diagnosis"].enumerated() {
             XCTAssertTrue(app.buttons[button].waitForExistence(timeout: 30))
+            assertOnScreen(app.buttons[button], in: app)
             shot("\(prefix)-0\(index + 1)-onboarding")
             if index < 2 { app.buttons[button].tap() }
         }
         app.terminate()
 
         app = XCUIApplication()
-        app.launchArguments = ["-onboardingDone", "YES"] + extra
+        app.launchArguments = ["-onboardingDone", "YES", "-stillMotion", "YES"] + extra
         app.launch()
         XCTAssertTrue(app.tabBars.buttons["Home"].waitForExistence(timeout: 30))
         shot("\(prefix)-04-home")
 
-        app.buttons.matching(NSPredicate(format: "label IN %@", ["Diagnose storage", "Continue my plan"])).firstMatch.tap()
+        let primary = app.buttons.matching(NSPredicate(format: "label IN %@", ["Diagnose storage", "Continue my plan"])).firstMatch
+        assertOnScreen(primary, in: app)
+        XCTAssertLessThanOrEqual(primary.frame.maxY, app.tabBars.firstMatch.frame.minY, "Action is behind the tab bar")
+        primary.tap()
         let concern = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "My iPhone is full")).firstMatch
         if concern.waitForExistence(timeout: 5) {
             concern.tap()
             shot("\(prefix)-05-concern")
+            // The last choice must scroll clear of the pinned button.
+            let last = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "I’m not sure")).firstMatch
+            app.swipeUp()
+            app.swipeUp()
+            assertOnScreen(last, in: app)
+            XCTAssertLessThanOrEqual(last.frame.maxY, app.buttons["Next"].frame.minY + 1, "Last choice is covered")
+            assertOnScreen(app.buttons["Next"], in: app)
             app.buttons["Next"].tap()
             XCTAssertTrue(app.buttons["Skip and see my plan"].waitForExistence(timeout: 5))
             shot("\(prefix)-06-screenshot-input")
@@ -43,6 +54,10 @@ final class ScreenTourTests: XCTestCase {
         start.tap()
         XCTAssertTrue(app.buttons["Next"].waitForExistence(timeout: 5))
         shot("\(prefix)-08-guide")
+        assertOnScreen(app.buttons["Next"], in: app)
+        assertOnScreen(app.buttons["I can’t find this setting"], in: app)
+        XCTAssertGreaterThan(app.buttons["Next"].frame.minY, app.windows.firstMatch.frame.height * 0.45,
+                             "Pinned actions take most of the screen")
         app.terminate()
 
         app.launch()
@@ -57,6 +72,14 @@ final class ScreenTourTests: XCTestCase {
         shot("\(prefix)-11-quickclean")
         app.tabBars.buttons["Progress"].tap()
         shot("\(prefix)-12-progress")
+    }
+
+    private func assertOnScreen(_ element: XCUIElement, in app: XCUIApplication,
+                                file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertTrue(element.waitForExistence(timeout: 10), file: file, line: line)
+        XCTAssertTrue(element.isHittable, "\(element.label) is not tappable", file: file, line: line)
+        XCTAssertTrue(app.windows.firstMatch.frame.contains(element.frame), "\(element.label) is clipped",
+                      file: file, line: line)
     }
 
     private func shot(_ name: String) {

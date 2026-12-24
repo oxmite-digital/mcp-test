@@ -6,7 +6,7 @@ final class SmokeTests: XCTestCase {
 
     func testOnboardingIsThreeScreensAndTabsWork() {
         let app = XCUIApplication()
-        app.launchArguments = ["-onboardingDone", "NO"]
+        app.launchArguments = ["-onboardingDone", "NO", "-stillMotion", "YES"]
         app.launch()
         XCTAssertTrue(app.buttons["Get started"].waitForExistence(timeout: 20))
         app.buttons["Get started"].tap()
@@ -17,7 +17,7 @@ final class SmokeTests: XCTestCase {
 
     func testSkipToHomeThenGuidanceWithoutPermissions() {
         let app = XCUIApplication()
-        app.launchArguments = ["-onboardingDone", "YES"]
+        app.launchArguments = ["-onboardingDone", "YES", "-stillMotion", "YES"]
         app.launch()
         XCTAssertTrue(app.tabBars.buttons["Fixes"].waitForExistence(timeout: 20))
         app.tabBars.buttons["Progress"].tap()

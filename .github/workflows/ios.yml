@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build-and-test:
-    runs-on: macos-15-intel
+    runs-on: macos-15
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -29,9 +29,18 @@ jobs:
           xcodebuild test -project StorageFix.xcodeproj -scheme StorageFix \
             -destination "platform=iOS Simulator,id=$DEVICE" -resultBundlePath Tests.xcresult CODE_SIGNING_ALLOWED=NO \
             | tee xcodebuild.log | grep -E "error:|Test Case|Test Suite|BUILD|TEST" || { grep -E "error|failed" xcodebuild.log | head -50; exit 1; }
-      - name: Export screenshots
+      - name: Screen tour on a large iPhone
+        run: |
+          set -o pipefail
+          RUNTIME=$(xcrun simctl list runtimes available | grep -E '^iOS' | tail -1 | grep -oE 'com\.apple\.CoreSimulator\.SimRuntime\.[A-Za-z0-9-]+')
+          DEVICE=$(xcrun simctl create large com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro-Max "$RUNTIME")
+          xcodebuild test -project StorageFix.xcodeproj -scheme StorageFix -only-testing:StorageFixUITests/ScreenTourTests \
+            -destination "platform=iOS Simulator,id=$DEVICE" -resultBundlePath Large.xcresult CODE_SIGNING_ALLOWED=NO \
+            | tee large.log | grep -E "error:|Test Case|Test Suite|BUILD|TEST" || { grep -E "error|failed" large.log | head -50; exit 1; }
         if: always()
-        run: xcrun xcresulttool export attachments --path Tests.xcresult --output-path screenshots || true
+        run: |
+          xcrun xcresulttool export attachments --path Tests.xcresult --output-path screenshots/small || true
+          xcrun xcresulttool export attachments --path Large.xcresult --output-path screenshots/large || true
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v4

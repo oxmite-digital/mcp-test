@@ -1,5 +1,10 @@
 import SwiftUI
 
+/// UI tests launch with "-stillMotion YES" so the screen can come to rest.
+enum Motion {
+    static var isStill: Bool { UserDefaults.standard.bool(forKey: "stillMotion") }
+}
+
 /// The one dominant action: gradient, glow, moving shine and spring press.
 struct PrimaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
@@ -9,7 +14,8 @@ struct PrimaryButtonStyle: ButtonStyle {
     private struct PrimaryLabel: View {
         let configuration: Configuration
         @Environment(\.isEnabled) private var isEnabled
-        @Environment(\.accessibilityReduceMotion) private var reduceMotion
+        @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+        private var reduceMotion: Bool { systemReduceMotion || Motion.isStill }
         @State private var shine = false
 
         var body: some View {
@@ -81,6 +87,8 @@ struct ActionScreen<Content: View, Footer: View>: View {
         .scrollDismissesKeyboard(.interactively)
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: 10) { footer }
+                // Keeps the pinned actions from covering the content at the largest text sizes.
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 .padding(.horizontal, 20)
                 .padding(.vertical, 10)
                 .frame(maxWidth: 600)
@@ -109,7 +117,8 @@ struct Card<Content: View>: View {
 struct HeroIllustration: View {
     let symbol: String
     var color: Color = Theme.teal
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    private var reduceMotion: Bool { systemReduceMotion || Motion.isStill }
     @State private var up = false
     @ScaledMetric private var size: CGFloat = 150
 
@@ -183,7 +192,8 @@ struct ChoiceRow: View {
 
 struct CompletionBadge: View {
     var symbol = "checkmark.seal.fill"
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    private var reduceMotion: Bool { systemReduceMotion || Motion.isStill }
     @State private var shown = false
 
     var body: some View {
