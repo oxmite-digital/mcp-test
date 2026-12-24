@@ -43,6 +43,8 @@ public struct ContentLibrary: Sendable {
         return ContentLibrary(version: guides.version, guides: guides.guides, articles: help.articles)
     }
 
+    public static let empty = ContentLibrary(version: 0, guides: [], articles: [])
+
     public func guide(_ id: String) -> Guide? { guides.first { $0.id == id } }
     public func guides(topic: String) -> [Guide] { guides.filter { $0.topic == topic } }
 

@@ -15,8 +15,8 @@ final class AppModel {
 
     init() {
         // Bundled content is validated by the package tests.
-        library = (try? ContentLibrary.bundled()) ?? ContentLibrary(version: 0, guides: [], articles: [])
-        engine = RuleEngine(ruleSet: (try? RuleSet.bundled()) ?? RuleSet(version: 0, rules: []))
+        library = (try? ContentLibrary.bundled()) ?? .empty
+        engine = RuleEngine(ruleSet: (try? RuleSet.bundled()) ?? .empty)
     }
 
     @discardableResult

@@ -27,6 +27,8 @@ public struct RuleSet: Codable, Sendable {
     public var version: Int
     public var rules: [Rule]
 
+    public static let empty = RuleSet(version: 0, rules: [])
+
     public static func bundled() throws -> RuleSet { try Resource.load("rules") }
 }
 
