@@ -87,7 +87,7 @@ struct GuideView: View {
             Headline(title: "Can’t find it?", message: guide.fallback)
             Card {
                 Text("Written for: \(guide.appVersions)")
-                Text("Last reviewed: \(guide.reviewed)")
+                Text("Written \(guide.reviewed). Menus can differ on your version.")
                 if let url = URL(string: guide.sourceURL) { Link("Official help", destination: url) }
             }
         } footer: {

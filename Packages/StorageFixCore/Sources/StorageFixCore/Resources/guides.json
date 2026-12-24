@@ -52,7 +52,7 @@
     },
     {
      "title": "Review Safari data",
-     "instruction": "Only if it is large, clear website data.",
+     "instruction": "Only if it is large, clear website data. On iOS 17, open Settings > Safari.",
      "symbol": "safari.fill",
      "path": [
       "Settings",
@@ -203,7 +203,7 @@
     },
     {
      "title": "Review website data",
-     "instruction": "Clear it only if you accept signing in again.",
+     "instruction": "Clear it only if you accept signing in again. On iOS 17, open Settings > Safari.",
      "symbol": "safari.fill",
      "path": [
       "Settings",
